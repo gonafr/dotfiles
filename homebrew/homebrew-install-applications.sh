@@ -70,7 +70,7 @@ brew install --cask \
   copilot-cli \
   crossover \
   cyberduck \
-  darktable \
+  open-tap/casks/darktable \
   discord \
   font-hack-nerd-font \
   gimp \
