@@ -60,6 +60,7 @@ if command -v tldr &> /dev/null; then
 fi
 
 # GUI programs
+# Spotify is needed for Spotifast, to enable the "Spotifast Soloist" on Spotifast and have extra features like lyrics, scrobbles, etc. on Spotifast
 print_step "Installing Homebrew GUI applications..."
 brew install --cask \
   1password \
@@ -93,6 +94,7 @@ brew install --cask \
   postman \
   reminders-menubar \
   crmne/tap/spotifast \
+  spotify \
   temurin@21 \
   upscayl \
   visual-studio-code \
