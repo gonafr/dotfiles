@@ -77,7 +77,7 @@
 
 > **Warning:** Back up your existing dotfiles (`~/.alias.zsh`, `~/.env.zsh`, `~/.functions.zsh`, `~/.markdownlint.json`, `~/.p10k.zsh`, `~/.zshenv`, `~/.zshrc`, etc.) and then remove them from your `$HOME` before running the bootstrap scripts.
 > It's important to remove your own files from `$HOME` before running the bootstrap scripts because the idea is to replace your old configuration with this one. If you skip this step, you keep your old configuration instead of this one.
-> The dotfiles are installed with `stow --restow --adopt`. `--restow` removes and recreates the symlinks, so you can safely run it again. `--adopt` moves any existing file with the same name into `~/.dotfiles`, replacing the version from this repository.
+> The dotfiles are installed with `stow --restow --adopt .`. `--restow` removes and recreates the symlinks, so you can safely run it again. `--adopt` moves any existing file with the same name into `~/.dotfiles`, replacing the version from this repository.
 
 ### Back Up Previous Settings (Optional - If Migrating - macOS Only)
 
