@@ -65,7 +65,6 @@ print_step "Installing Homebrew GUI applications..."
 brew install --cask \
   1password \
   appcleaner \
-  balenaetcher \
   claude \
   claude-code \
   copilot-cli \
@@ -73,6 +72,7 @@ brew install --cask \
   cyberduck \
   open-tap/casks/darktable \
   discord \
+  etcher \
   font-hack-nerd-font \
   gimp \
   handy \
