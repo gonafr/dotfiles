@@ -18,6 +18,7 @@ SKILLS=(
   "vercel-labs/skills|find-skills"
   "vercel-labs/agent-skills|vercel-react-best-practices"
   "jakubkrehel/make-interfaces-feel-better|make-interfaces-feel-better"
+  "cloudflare/security-audit-skill|security-audit"
 )
 
 AGENTS=(claude-code github-copilot)
