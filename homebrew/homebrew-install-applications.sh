@@ -74,7 +74,6 @@ brew install --cask \
   discord \
   etcher \
   font-hack-nerd-font \
-  gimp \
   handy \
   hazeover \
   imageoptim \
@@ -91,6 +90,7 @@ brew install --cask \
   openemu \
   orbstack \
   pgadmin4 \
+  photocraft \
   postman \
   reminders-menubar \
   crmne/tap/spotifast \
