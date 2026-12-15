@@ -17,7 +17,7 @@
     autoSetupRemote = true  # Automatically set up tracking branches
 
 [checkout]
-	defaultRemote = origin
+    defaultRemote = origin
 
 [alias]
     st = status  # Short alias for `git status`
@@ -42,17 +42,22 @@
 
 [log]
     # https://github.com/git/git/commit/acdd37769de8b0fe37a74bfc0475b63bdc55e9dc
-	date = human
+    date = human
 
 # Forces Git to use SSH instead of HTTPS for GitHub repositories.
 [url "git@github.com:"]
-	insteadOf = https://github.com/
+    insteadOf = https://github.com/
 
 # Shorthand for accessing GitHub Gists via the git:// protocol.
 [url "git://gist.github.com/"]
-	insteadOf = "gist:"
+    insteadOf = "gist:"
 
 # Faster git server communication.
 # Like a LOT faster. https://opensource.googleblog.com/2018/05/introducing-git-protocol-version-2.html
 [protocol]
-	version = 2
+    version = 2
+
+# Merge conflict style configuration
+# zdiff3 (Git ≥ 2.35) is diff3, but it moves lines that are identical on both sides out of the conflict block. This makes conflicts smaller.
+[merge]
+    conflictStyle = zdiff3
