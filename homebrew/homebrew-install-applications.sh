@@ -84,6 +84,7 @@ brew install --cask \
   logi-options+ \
   macdirstat \
   mactex-no-gui \
+  mactoy \
   microsoft-edge \
   NotProtonNot/notproton/notproton \
   obs \
