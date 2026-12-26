@@ -144,7 +144,7 @@ The script gets the packages from the Ubuntu servers, verifies their checksums, 
 **3. On the MacBook**, plug in the USB drive and copy both files to your home folder, using the Files app or the terminal. Replace `USB_NAME` with the name of your drive:
 
 ```bash
-cp "/media/$USER/USB_NAME/"*macbook-pro-2014-broadcom-wifi-ubuntu-26.04* ~
+cp "/run/media/$USER/USB_NAME/"*macbook-pro-2014-broadcom-wifi-ubuntu-26.04* ~
 ```
 
 **4. Run the install script** on the MacBook:
