@@ -156,15 +156,27 @@ else
 fi
 
 # Docker
-# For now I'm skipping Docker because I'm using through Windows WSL, and Rancher Desktop handles the installation and updates for me. If I were to install Docker directly on Linux, I'd want to make sure to set it up with the appropriate user permissions so I can run it without sudo, and also ensure it's configured to start on boot.
-# if ! command -v docker &>/dev/null; then
-#   print_step "Installing Docker..."
-#   curl -fsSL https://get.docker.com | sh
-#   sudo usermod -aG docker "$USER"
-#   print_ok "Docker installed. Re-login required to use without sudo."
-# else
-#   print_ok "Docker already installed, skipping."
-# fi
+# Skipped on WSL, where Rancher Desktop handles the installation and updates.
+# Installed from Docker's own apt repository, so later updates come through apt upgrade.
+if grep -qi microsoft /proc/version; then
+  print_info "WSL detected, skipping Docker (provided by Rancher Desktop)."
+elif ! command -v docker &>/dev/null; then
+  print_step "Installing Docker..."
+  sudo curl -fsSL "https://download.docker.com/linux/ubuntu/gpg" -o /usr/share/keyrings/docker.asc
+  sudo chmod 644 /usr/share/keyrings/docker.asc
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
+  sudo apt update
+  if sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin; then
+    # Start on boot, and allow running docker without sudo. Members of the docker group effectively have root access.
+    sudo systemctl enable --now docker
+    sudo usermod -aG docker "$USER"
+    print_ok "Docker installed. Re-login required to use without sudo."
+  else
+    print_error "Docker installation failed, see the apt output above."
+  fi
+else
+  print_ok "Docker already installed, skipping."
+fi
 
 # kubectl
 # I'm skipping kubectl for now since I primarily use it through WSL and Rancher Desktop, which provides its own kubectl. If I were to install it directly on Linux, I'd want to ensure it's the latest version and properly configured with my kubeconfig file.
