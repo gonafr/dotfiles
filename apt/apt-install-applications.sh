@@ -20,6 +20,7 @@ print_ok "Locale configured."
 print_step "Installing shell tools..."
 sudo apt install -y \
   bat \
+  curl \
   eza \
   fastfetch \
   fzf \
@@ -40,6 +41,96 @@ sudo apt install -y \
   tree \
   zoxide \
   zsh
+
+# GUI applications
+# Only installed when GNOME is both installed and the desktop of the current session, so servers, WSL and SSH sessions are skipped.
+# XDG_CURRENT_DESKTOP can hold several values (Ubuntu sets it to "ubuntu:GNOME"), hence the partial match.
+is_using_gnome() {
+  command -v gnome-shell &>/dev/null && [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]
+}
+
+# Download a .deb and install it with apt, unless its command already exists.
+# Usage: install_deb <name> <command> <url>
+install_deb() {
+  local name="$1" cmd="$2" url="$3" deb
+  if command -v "$cmd" &>/dev/null; then
+    print_ok "$name already installed, skipping."
+    return
+  fi
+  print_step "Installing $name..."
+  deb="$(mktemp --suffix=.deb)"
+  curl -fsSL "$url" -o "$deb"
+  sudo apt install -y "$deb"
+  rm -f "$deb"
+  print_ok "$name installed."
+}
+
+if is_using_gnome; then
+  print_step "Installing GUI applications..."
+  # These packages live in the "universe" component, which is not enabled on every install.
+  sudo apt install -y software-properties-common
+  sudo add-apt-repository -y universe
+  sudo apt update
+  sudo apt install -y \
+    fontconfig \
+    trimage \
+    vlc \
+    xz-utils
+  print_ok "GUI applications installed."
+
+  # The .deb packages below are not in the Ubuntu repositories. Except for Discord, each one also adds its vendor's apt repository, so later updates come through apt upgrade.
+  install_deb "Microsoft Edge" microsoft-edge-stable "https://go.microsoft.com/fwlink?linkid=2149051"
+  install_deb "1Password" 1password "https://downloads.1password.com/linux/debian/amd64/stable/1password-latest.deb"
+
+  # Answer the package's "add Microsoft's apt repository?" question in advance, so the install does not stop to ask.
+  echo "code code/add-microsoft-repo boolean true" | sudo debconf-set-selections
+  install_deb "Visual Studio Code" code "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64"
+
+  # Discord has no apt repository, so apt upgrade does not update it.
+  install_deb "Discord" discord "https://discord.com/api/download?platform=linux&format=deb"
+
+  # Spotify
+  # Spotify replaces its signing key from time to time. If apt update reports a missing key, get the new URL from https://www.spotify.com/download/linux/
+  if ! command -v spotify &>/dev/null; then
+    print_step "Installing Spotify..."
+    sudo curl -fsSL "https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc" -o /usr/share/keyrings/spotify.asc
+    sudo chmod 644 /usr/share/keyrings/spotify.asc
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/spotify.asc] https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list >/dev/null
+    sudo apt update
+    sudo apt install -y spotify-client
+    print_ok "Spotify installed."
+  else
+    print_ok "Spotify already installed, skipping."
+  fi
+
+  # Spotifast
+  # The official installer adds a signed apt repository, so later updates come through apt upgrade.
+  if ! command -v spotifast &>/dev/null; then
+    print_step "Installing Spotifast..."
+    curl -fsSL https://spotifast.rocks/install | sh
+    print_ok "Spotifast installed."
+  else
+    print_ok "Spotifast already installed, skipping."
+  fi
+
+  # Hack Nerd Font
+  # The fonts-hack package in apt does not include the Nerd Font icons, so the font comes from the Nerd Fonts releases.
+  if ! fc-list | grep -q "HackNerdFont"; then
+    print_step "Installing Hack Nerd Font..."
+    FONT_DIR="$HOME/.local/share/fonts/HackNerdFont"
+    FONT_ARCHIVE="$(mktemp --suffix=.tar.xz)"
+    curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.tar.xz" -o "$FONT_ARCHIVE"
+    mkdir -p "$FONT_DIR"
+    tar -xJf "$FONT_ARCHIVE" -C "$FONT_DIR"
+    rm -f "$FONT_ARCHIVE"
+    fc-cache -f
+    print_ok "Hack Nerd Font installed."
+  else
+    print_ok "Hack Nerd Font already installed, skipping."
+  fi
+else
+  print_info "GNOME desktop session not detected, skipping GUI applications."
+fi
 
 # Opencode CLI
 print_step "Installing Opencode CLI..."
@@ -96,7 +187,8 @@ if command -v pnpm &>/dev/null && ! command -v cz &>/dev/null; then
 fi
 
 # jenv (Java version manager)
-if ! command -v jenv &>/dev/null; then
+# The check uses the folder rather than command -v jenv because .zshrc adds jenv to PATH, and this bash script does not load .zshrc.
+if [ ! -d "$HOME/.jenv" ]; then
   print_step "Installing jenv..."
   git clone https://github.com/jenv/jenv.git "$HOME/.jenv"
   export PATH="$HOME/.jenv/bin:$PATH"
@@ -130,7 +222,8 @@ else
 fi
 
 # pyenv (Python version manager)
-if ! command -v pyenv &>/dev/null; then
+# Same as jenv: check the folder, because pyenv is not in PATH here. Its installer also refuses to run if the folder exists.
+if [ ! -d "$HOME/.pyenv" ]; then
   print_step "Installing pyenv..."
   curl -fsSL https://pyenv.run | bash
   print_ok "pyenv installed."
