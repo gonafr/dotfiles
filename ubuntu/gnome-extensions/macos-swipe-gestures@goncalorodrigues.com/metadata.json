@@ -1,0 +1,7 @@
+{
+  "uuid": "macos-swipe-gestures@goncalorodrigues.com",
+  "name": "macOS Swipe Gestures",
+  "description": "Makes three-finger touchpad swipes follow the fingers, as on macOS, without changing the two-finger scroll direction.",
+  "shell-version": ["50"],
+  "version-name": "1.0"
+}

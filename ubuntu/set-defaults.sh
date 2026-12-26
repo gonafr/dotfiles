@@ -21,6 +21,27 @@ gsettings set "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings g
 # Change mouse trackpad orientation to natural scrolling false (default is true)
 gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll false
 
+# Make the 3-finger swipes follow the fingers, like macOS (swipe up opens the overview), without changing the scroll direction above
+# GNOME has no setting for this, so it uses a small extension. It only loads after logging out and back in.
+# To check or disable the extension, run:
+#   gnome-extensions info macos-swipe-gestures@goncalorodrigues.com
+#   gnome-extensions disable macos-swipe-gestures@goncalorodrigues.com
+# To remove it completely, disable it as above, then delete the installed copy:
+#   rm -r ~/.local/share/gnome-shell/extensions/macos-swipe-gestures@goncalorodrigues.com
+# Also delete this block and the extension's folder in gnome-extensions, otherwise this script installs it again.
+GESTURES_EXTENSION="macos-swipe-gestures@goncalorodrigues.com"
+mkdir -p "$HOME/.local/share/gnome-shell/extensions"
+cp -R "$(dirname "$0")/gnome-extensions/$GESTURES_EXTENSION" "$HOME/.local/share/gnome-shell/extensions/"
+# gnome-extensions enable fails until GNOME Shell has loaded the extension, so add it to the enabled list directly
+ENABLED_EXTENSIONS="$(gsettings get org.gnome.shell enabled-extensions)"
+if [[ "$ENABLED_EXTENSIONS" != *"'$GESTURES_EXTENSION'"* ]]; then
+  if [[ "$ENABLED_EXTENSIONS" == "@as []" || "$ENABLED_EXTENSIONS" == "[]" ]]; then
+    gsettings set org.gnome.shell enabled-extensions "['$GESTURES_EXTENSION']"
+  else
+    gsettings set org.gnome.shell enabled-extensions "${ENABLED_EXTENSIONS%]}, '$GESTURES_EXTENSION']"
+  fi
+fi
+
 # Set HackNerdFont as the default font for the terminal
 gsettings set org.gnome.desktop.interface monospace-font-name 'Hack Nerd Font 12'
 
