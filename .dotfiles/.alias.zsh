@@ -115,6 +115,8 @@ command -v lsof NUL && alias portsall='lsof -nP -iTCP -sTCP:LISTEN,ESTABLISHED' 
 # macOS Specific Aliases - Brew
 # Support for brewup function to update all outdated formulae and casks, with optional exclusion of specific packages
 if [ "$(uname)" = "Darwin" ] && command -v brew NUL; then
+  alias brewclean='brew autoremove && brew cleanup --prune=all -s'  # Remove unused dependencies and clear all cached downloads
+
   unalias brewup NE
   # Usage: brewup [-e|--exclude pkg1,pkg2 ...]
   function brewup {
