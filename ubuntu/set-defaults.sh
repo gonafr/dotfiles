@@ -18,8 +18,8 @@ bash "$(dirname "$0")/ubuntu-gnome-blue-dark.sh" set
 # Set the terminal color scheme to 'nord' and the interface style to 'dark'
 gsettings set "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d "'")/" palette 'nord' && gsettings set org.gnome.Ptyxis interface-style 'dark'
 
-# Change mouse trackpad orientation to natural scrolling
-gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll true
+# Change mouse trackpad orientation to natural scrolling false (default is true)
+gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll false
 
 # Set HackNerdFont as the default font for the terminal
 gsettings set org.gnome.desktop.interface monospace-font-name 'Hack Nerd Font 12'
