@@ -113,6 +113,20 @@ if is_using_gnome; then
     print_ok "Spotifast already installed, skipping."
   fi
 
+  # Claude Desktop
+  # The app does not update itself on Linux, so later updates come through apt upgrade.
+  if ! command -v claude-desktop &>/dev/null; then
+    print_step "Installing Claude Desktop..."
+    sudo curl -fsSL "https://downloads.claude.ai/claude-desktop/key.asc" -o /usr/share/keyrings/claude-desktop-archive-keyring.asc
+    sudo chmod 644 /usr/share/keyrings/claude-desktop-archive-keyring.asc
+    echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list >/dev/null
+    sudo apt update
+    sudo apt install -y claude-desktop
+    print_ok "Claude Desktop installed."
+  else
+    print_ok "Claude Desktop already installed, skipping."
+  fi
+
   # Hack Nerd Font
   # The fonts-hack package in apt does not include the Nerd Font icons, so the font comes from the Nerd Fonts releases.
   if ! fc-list | grep -q "HackNerdFont"; then
