@@ -10,6 +10,10 @@
     excludesfile = ~/.gitignore_global  # Global ignore file
     autocrlf = input  # Handle line endings correctly (useful for cross-platform projects)
 
+# Configure Git to rebase by default when pulling changes. This keeps the commit history linear and avoids unnecessary merge commits.
+[pull]
+    rebase = true
+
 # Push easily. http://stackoverflow.com/a/23918418/89484
 [push]
     default = current  # Push the current branch by default
