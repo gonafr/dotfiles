@@ -37,6 +37,7 @@
     - [Back Up Previous Settings (Optional - If Migrating - macOS Only)](#back-up-previous-settings-optional---if-migrating---macos-only)
     - [Install on New Machine macOS](#install-on-new-machine-macos)
     - [Install on New Machine Ubuntu](#install-on-new-machine-ubuntu)
+    - [Install the WiFi Driver on a MacBook Pro 2014 (Optional - Ubuntu 26.04 Only)](#install-the-wifi-driver-on-a-macbook-pro-2014-optional---ubuntu-2604-only)
     - [Install on New Machine Windows WSL](#install-on-new-machine-windows-wsl)
       - [Disable Windows Path Integration in WSL](#disable-windows-path-integration-in-wsl)
       - [Run the Ubuntu Setup](#run-the-ubuntu-setup)
@@ -63,7 +64,7 @@
 
 - **Rosetta 2**: Runs Intel-based apps on Apple Silicon (macOS only)
 - **Homebrew**: Package manager with essential development tools (macOS only)
-- **APT packages**: Shell tools and development utilities for Ubuntu
+- **APT packages**: Shell tools and development utilities for Ubuntu, plus GUI applications when running a GNOME desktop
 - **GNU Stow**: Symlink manager used to install all dotfiles into `$HOME`
 - **zsh Configuration**: Terminal setup with Oh My Zsh, Powerlevel10k, and custom aliases, functions, and plugins
 - **Vim & Neovim**: Editors configured with the Nord theme
@@ -118,6 +119,43 @@ bash bootstrap-ubuntu.sh
 ```
 
 > **Note:** If zsh is not your default shell, the script changes it and asks you to log out and back in. After logging back in, run the script again to finish the setup.
+
+### Install the WiFi Driver on a MacBook Pro 2014 (Optional - Ubuntu 26.04 Only)
+
+On a MacBook Pro 2014, WiFi does not work on a fresh Ubuntu 26.04 install until you add the Broadcom driver.
+These steps install it without internet on the MacBook, so do them before running `bootstrap-ubuntu.sh`.
+You need a USB drive and another computer with internet, running macOS or Linux.
+
+**1. On the computer with internet**, clone this repository and download the driver packages:
+
+```bash
+git clone https://github.com/gonafr/dotfiles.git
+cd dotfiles
+bash ubuntu/download-macbook-pro-2014-broadcom-wifi-ubuntu-26.04.sh
+```
+
+The script gets the packages from the Ubuntu servers, verifies their checksums, and creates `macbook-pro-2014-broadcom-wifi-ubuntu-26.04.tar.gz` (about 43 MB) in the `ubuntu/` folder.
+
+**2. Copy these two files** from the `ubuntu/` folder to the USB drive:
+
+- `macbook-pro-2014-broadcom-wifi-ubuntu-26.04.tar.gz`
+- `install-macbook-pro-2014-broadcom-wifi-ubuntu-26.04.sh`
+
+**3. On the MacBook**, plug in the USB drive and copy both files to your home folder, using the Files app or the terminal. Replace `USB_NAME` with the name of your drive:
+
+```bash
+cp "/media/$USER/USB_NAME/"*macbook-pro-2014-broadcom-wifi-ubuntu-26.04* ~
+```
+
+**4. Run the install script** on the MacBook:
+
+```bash
+bash ~/install-macbook-pro-2014-broadcom-wifi-ubuntu-26.04.sh
+```
+
+It asks for your password, installs the packages, and loads the driver. You can then connect to a WiFi network from the system menu. If no networks appear, restart the MacBook.
+
+> **Note:** The archive must be in your home folder, because the install script looks for it there. It is not included in this repository because the Broadcom driver and the other packages have their own redistribution terms.
 
 ### Install on New Machine Windows WSL
 

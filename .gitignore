@@ -52,6 +52,11 @@ pnpm-debug.log*
 *.orig
 
 # ========================================
+# Third-party packages (own redistribution terms, see ubuntu/download-macbook-pro-2014-broadcom-wifi-ubuntu-26.04.sh)
+# ========================================
+ubuntu/macbook-pro-2014-broadcom-wifi-ubuntu-26.04.tar.gz
+
+# ========================================
 # Secrets (never commit)
 # ========================================
 .env
