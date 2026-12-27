@@ -7,3 +7,4 @@ osascript -e 'tell application "System Events" to make new login item at end wit
 osascript -e 'tell application "System Events" to make new login item at end with properties {name: "HazeOver", path: "/Applications/HazeOver.app", hidden: true}'
 osascript -e 'tell application "System Events" to make new login item at end with properties {name: "Logi Options+", path: "/Applications/logioptionsplus.app", hidden: true}'
 osascript -e 'tell application "System Events" to make new login item at end with properties {name: "Vorssaint", path: "/Applications/Vorssaint.app", hidden: true}'
+osascript -e 'tell application "System Events" to make new login item at end with properties {name: "Reminders Menubar", path: "/Applications/Reminders Menubar.app", hidden: true}'
