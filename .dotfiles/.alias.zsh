@@ -154,8 +154,9 @@ if [ "$(uname)" = "Darwin" ]; then
   # Run 'uname -m' to check if the hardware is arm64 or x86_64
   alias x86="env /usr/bin/arch -x86_64 /bin/zsh --login"
   alias arm="env /usr/bin/arch -arm64 /bin/zsh --login"
-  # Sleep the computer immediately (macOS)
-  alias sleep="pmset sleepnow"
+  # Sleep the computer immediately (macOS). Not named "sleep": because that would replace the standard
+  # sleep command, so any "sleep 5" typed or run by a tool would put the Mac to sleep.
+  alias sleepnow="pmset sleepnow"
 fi
 
 # Reload Zsh configuration
